@@ -4,18 +4,19 @@ Enter a player's box score and get advanced stats in an instant.
 NBA Stat Line Calculator
 
 A C++ console program for fantasy basketball players and casual NBA fans who want to turn raw box score numbers into efficiency stats for several players at once.
+**
+Purpose and Features**
+- Enter box score lines for 1 to 10 players: name, field goal attempts, field goals made, three-pointers made, free throw attempts, free throws made, and points.
 
-Purpose and Features
-Enter box score lines for 1 to 10 players: name, field goal attempts, field goals made, three-pointers made, free throw attempts, free throws made, and points.
+- Rejects invalid input and asks again (see Validation Rules below).
 
-Rejects invalid input and asks again (see Validation Rules below).
+- Calculates three stats for each player: FG%, eFG% (effective field goal %), and TS% (true shooting %).
 
-Calculates three stats for each player: FG%, eFG% (effective field goal %), and TS% (true shooting %).
-Finds the best shooter (highest FG%) and reports the average FG% across the players entered.
+- Finds the best shooter (highest FG%) and reports the average FG% across the players entered.
 
-Validation Rules
-Input	Accepted values
-Player count	1 to 10
+**Validation Rules**
+Input	        Accepted values
+Player count	 1 to 10
 Field goal attempts	1 or more
 Field goals made	0 up to attempts
 Three-pointers made	0 up to field goals made
