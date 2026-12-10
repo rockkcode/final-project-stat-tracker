@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courtside | Basketball Stat Tracker</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d32;--panel2:#1b2842;--line:#2b3a57;--text:#f4f7fb;--muted:#9eacc2;--orange:#ff8a3d;--orange2:#ffb16f;--green:#53d6a0;--red:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#25304c 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.ball{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--orange),#e65d24);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 25px #ff8a3d33}.eyebrow{color:var(--orange2);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.brand h1{font-size:20px;margin:0;letter-spacing:.2px}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:30px}
+.hero{margin-bottom:25px}.hero h2{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;letter-spacing:-1.5px}.hero h2 span{color:var(--orange)}.hero p{color:var(--muted);margin:0;max-width:620px}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:20px;align-items:start}.panel{background:linear-gradient(180deg,#17223a,#121b2e);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 15px 45px #0002}.panel h3{margin:0 0 5px;font-size:18px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+label{display:block;color:#c8d2e2;font-size:12px;font-weight:700;margin:13px 0 6px}input{width:100%;background:#0d1628;border:1px solid #34435f;border-radius:10px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff8a3d20}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+button{border:0;border-radius:10px;padding:12px 15px;font-weight:800;font-size:13px;cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px);filter:brightness(1.08)}.primary{width:100%;margin-top:19px;background:linear-gradient(135deg,var(--orange),#f16c2b);color:#1c1420}.secondary{background:#263650;color:#e6edf8;border:1px solid #3a4b68}.danger{background:#3a2029;color:#ffaaaa;border:1px solid #633744;padding:7px 10px}.form-error{color:var(--red);font-size:12px;min-height:18px;margin-top:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:#101a2d;border:1px solid var(--line);border-radius:14px;padding:15px}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}.stat strong{display:block;font-size:25px;margin-top:4px}.stat em{font-style:normal;color:var(--muted);font-size:11px}
+.roster-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:5px 0 14px}.roster-head h3{margin:0}.count{font-size:12px;color:var(--muted)}
+.empty{border:1px dashed #3a4a66;border-radius:14px;padding:34px 18px;text-align:center;color:var(--muted)}.empty .emoji{font-size:30px;margin-bottom:8px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:570px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #26344d;font-size:13px;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.player{font-weight:800}.muted{color:var(--muted)}.pill{display:inline-block;background:#263650;color:#dce6f5;padding:4px 8px;border-radius:20px;font-size:11px}
+.best{margin-top:18px;padding:16px;border:1px solid #7c4b2e;background:linear-gradient(100deg,#3b281f,#1b263a);border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.best small{color:var(--orange2);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:10px}.best strong{display:block;font-size:17px;margin-top:3px}.best .percent{font-size:22px;font-weight:900;color:var(--orange2)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.foot{color:#72819a;text-align:center;font-size:11px;margin-top:30px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:480px){.wrap{padding:22px 14px}.panel{padding:17px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:20px}.tag{display:none}.hero h2{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="ball">🏀</div><div><div class="eyebrow">Team analytics</div><h1>COURTSIDE / STAT TRACKER</h1></div></div>
+    <div class="tag">ROSTER LIMIT: 10 PLAYERS</div>
+  </header>
+  <section class="hero">
+    <h2>Track the game.<br><span>Know the numbers.</span></h2>
+    <p>Enter each player's shooting stats and get field goal percentage, effective field goal percentage, true shooting percentage, and team insights instantly.</p>
+  </section>
+
+  <main class="layout">
+    <section class="panel">
+      <h3>Add a player</h3>
+      <p class="sub">Enter the player's name and game stats.</p>
+      <form id="playerForm" novalidate>
+        <label for="name">PLAYER NAME</label>
+        <input id="name" maxlength="40" placeholder="e.g. Jordan" required>
+        <div class="two">
+          <div><label for="fga">FIELD GOAL ATTEMPTS</label><input id="fga" type="number" min="1" step="1" placeholder="10" required></div>
+          <div><label for="fgm">FIELD GOALS MADE</label><input id="fgm" type="number" min="0" step="1" value="0" required></div>
+        </div>
+        <label for="three">THREE-POINTERS MADE</label>
+        <input id="three" type="number" min="0" step="1" value="0" required>
+        <div class="two">
+          <div><label for="fta">FREE THROW ATTEMPTS</label><input id="fta" type="number" min="0" step="1" value="0" required></div>
+          <div><label for="ftm">FREE THROWS MADE</label><input id="ftm" type="number" min="0" step="1" value="0" required></div>
+        </div>
+        <div class="hint">Points are calculated automatically: 2 × field goals made + three-pointers made + free throws made.</div>
+        <div id="error" class="form-error" role="alert"></div>
+        <button class="primary" id="addButton" type="submit">＋ Add player to roster</button>
+      </form>
+    </section>
+
+    <section>
+      <div class="stats">
+        <div class="stat"><small>Players tracked</small><strong id="playerTotal">0</strong><em>of 10 players</em></div>
+        <div class="stat"><small>Team points</small><strong id="teamPoints">0</strong><em>total scored</em></div>
+        <div class="stat"><small>Team FG%</small><strong id="teamFg">—</strong><em>combined shooting</em></div>
+      </div>
+      <div class="panel">
+        <div class="roster-head"><h3>Player breakdown</h3><span class="count" id="rosterCount">0 players</span></div>
+        <div id="roster">
+          <div class="empty"><div class="emoji">📊</div><strong>No players yet</strong><br><span>Add a player to see their stats here.</span></div>
+        </div>
+        <div id="bestArea"></div>
+        <div class="actions">
+          <button class="secondary" id="resetButton" type="button">Reset roster</button>
+          <button class="secondary" id="csvButton" type="button" disabled>Export CSV</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="foot">COURTSIDE STAT TRACKER · FG% · eFG% · TS%</div>
+</div>
+<script>
+const players = [];
+const $ = id => document.getElementById(id);
+const num = id => Number($(id).value);
+const pct = n => `${n.toFixed(1)}%`;
+function calculate(p) {
+  p.points = 2 * p.fgm + p.three + p.ftm;
+  p.fg = p.fgm / p.fga * 100;
+  p.efg = (p.fgm + 0.5 * p.three) / p.fga * 100;
+  const denominator = 2 * (p.fga + 0.44 * p.fta);
+  p.ts = denominator === 0 ? 0 : p.points / denominator * 100;
+  return p;
+}
+function render() {
+  $('playerTotal').textContent = players.length;
+  $('rosterCount').textContent = `${players.length} ${players.length === 1 ? 'player' : 'players'}`;
+  const points = players.reduce((sum,p) => sum + p.points, 0);
+  const fga = players.reduce((sum,p) => sum + p.fga, 0);
+  const fgm = players.reduce((sum,p) => sum + p.fgm, 0);
+  $('teamPoints').textContent = points;
+  $('teamFg').textContent = fga ? pct(fgm / fga * 100) : '—';
+  $('csvButton').disabled = players.length === 0;
+  $('addButton').disabled = players.length >= 10;
+  $('addButton').textContent = players.length >= 10 ? 'Roster is full' : '＋ Add player to roster';
+  if (!players.length) {
+    $('roster').innerHTML = '<div class="empty"><div class="emoji">📊</div><strong>No players yet</strong><br><span>Add a player to see their stats here.</span></div>';
+    $('bestArea').innerHTML = '';
+    return;
+  }
+  $('roster').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Player</th><th>PTS</th><th>FG%</th><th>eFG%</th><th>TS%</th><th></th></tr></thead><tbody>${players.map((p,i)=>`<tr><td class="player">${escapeHtml(p.name)}</td><td>${p.points}</td><td><span class="pill">${pct(p.fg)}</span></td><td>${pct(p.efg)}</td><td>${pct(p.ts)}</td><td><button class="danger" type="button" data-remove="${i}" aria-label="Remove ${escapeHtml(p.name)}">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
+  const best = players.reduce((a,b)=>b.fg>a.fg?b:a);
+  $('bestArea').innerHTML = `<div class="best"><div><small>🏆 Highest field goal percentage</small><strong>${escapeHtml(best.name)}</strong></div><div class="percent">${pct(best.fg)}</div></div>`;
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+$('playerForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('name').value.trim(), fga=num('fga'), fgm=num('fgm'), three=num('three'), fta=num('fta'), ftm=num('ftm');
+  let error = '';
+  if (players.length >= 10) error = 'The roster is full. Remove a player before adding another.';
+  else if (!name) error = 'Please enter a player name.';
+  else if (![fga,fgm,three,fta,ftm].every(Number.isFinite)) error = 'Enter valid numbers for every stat.';
+  else if (![fga,fgm,three,fta,ftm].every(Number.isInteger)) error = 'For game stats, enter whole numbers only.';
+  else if ($('fga').value.trim() === '' || fga < 1) error = 'Enter at least 1 field goal attempt.';
+  else if (fgm < 0 || fgm > fga) error = `Field goals made must be between 0 and ${fga}.`;
+  else if (three < 0 || three > fgm) error = `Three-pointers made must be between 0 and ${fgm}.`;
+  else if (fta < 0) error = 'Free throw attempts cannot be negative.';
+  else if (ftm < 0 || ftm > fta) error = `Free throws made must be between 0 and ${fta}.`;
+  if (error) { $('error').textContent = error; return; }
+  players.push(calculate({name,fga,fgm,three,fta,ftm}));
+  $('error').textContent = '';
+  e.target.reset();
+  $('name').focus();
+  render();
+});
+$('roster').addEventListener('click', e => {
+  const button = e.target.closest('[data-remove]');
+  if (button) { players.splice(Number(button.dataset.remove),1); render(); }
+});
+$('resetButton').addEventListener('click', () => {
+  if (players.length && confirm('Remove every player from this roster?')) { players.length=0; $('playerForm').reset(); $('error').textContent=''; render(); }
+});
+$('csvButton').addEventListener('click', () => {
+  const rows = [['Player','FG Made','FG Attempts','3PT Made','FT Made','FT Attempts','Points','FG%','eFG%','TS%'], ...players.map(p=>[p.name,p.fgm,p.fga,p.three,p.ftm,p.fta,p.points,p.fg.toFixed(2),p.efg.toFixed(2),p.ts.toFixed(2)])];
+  const csv = rows.map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href=url; a.download='basketball-stats.csv'; a.click(); URL.revokeObjectURL(url);
+});
+render();
+</script>
+</body>
+</html>
