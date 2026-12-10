@@ -23,13 +23,13 @@ Three-pointers made	0 up to field goals made
 Free throw attempts	0 or more
 Free throws made	0 up to free throw attempts
 Points	Must equal 2 x field goals made + three-pointers made + free throws made
-Selected Course Topics
-Data, input, and expressions: string, int, and double variables, cin and getline for input, and arithmetic for every formula, including converting fractions to percentages.
+**Selected Course Topics**
+- Data, input, and expressions: string, int, and double variables, cin and getline for input, and arithmetic for every formula, including converting fractions to percentages.
 
-Decisions and input validation: every input is checked with a while loop that re-asks until the value is valid. An if comparison picks the best shooter, and the points check compares the entered value with the number the shots add up to.
+- Decisions and input validation: every input is checked with a while loop that re-asks until the value is valid. An if comparison picks the best shooter, and the points check compares the entered value with the number the shots add up to.
 
-Arrays and searching: parallel arrays (playerNames, playerAttempts, playerMade, playerThrees, playerFtAttempts, playerPoints) store every player. A for loop fills them, and a second loop reads them back, accumulates the total for the average, and searches for the highest FG%.
+- Arrays and searching: parallel arrays (playerNames, playerAttempts, playerMade, playerThrees, playerFtAttempts, playerPoints) store every player. A for loop fills them, and a second loop reads them back, accumulates the total for the average, and searches for the highest FG%.
 
-How they work together: validated input is stored in the arrays, and the arrays feed the formula functions and the best-shooter search. Because bad data is rejected at entry, the formulas never divide by zero or produce impossible results.
+**How they work together:** validated input is stored in the arrays, and the arrays feed the formula functions and the best-shooter search. Because bad data is rejected at entry, the formulas never divide by zero or produce impossible results.
 
 Also used, but not claimed as a selected topic: repetition (loops) and functions (fgPercent, effectiveFgPercent, trueShooting)
