@@ -7,9 +7,12 @@ A C++ console program for fantasy basketball players and casual NBA fans who wan
 
 Purpose and Features
 Enter box score lines for 1 to 10 players: name, field goal attempts, field goals made, three-pointers made, free throw attempts, free throws made, and points.
+
 Rejects invalid input and asks again (see Validation Rules below).
+
 Calculates three stats for each player: FG%, eFG% (effective field goal %), and TS% (true shooting %).
 Finds the best shooter (highest FG%) and reports the average FG% across the players entered.
+
 Validation Rules
 Input	Accepted values
 Player count	1 to 10
