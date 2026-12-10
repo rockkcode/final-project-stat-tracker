@@ -23,6 +23,7 @@ Three-pointers made	0 up to field goals made
 Free throw attempts	0 or more
 Free throws made	0 up to free throw attempts
 Points	Must equal 2 x field goals made + three-pointers made + free throws made
+
 **Selected Course Topics**
 - Data, input, and expressions: string, int, and double variables, cin and getline for input, and arithmetic for every formula, including converting fractions to percentages.
 
