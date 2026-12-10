@@ -34,3 +34,18 @@ Points	Must equal 2 x field goals made + three-pointers made + free throws made
 **How they work together:** validated input is stored in the arrays, and the arrays feed the formula functions and the best-shooter search. Because bad data is rejected at entry, the formulas never divide by zero or produce impossible results.
 
 Also used, but not claimed as a selected topic: repetition (loops) and functions (fgPercent, effectiveFgPercent, trueShooting)
+
+
+
+
+**Calculations**
+FG% = field goals made / field goal attempts x 100
+eFG% = (field goals made + 0.5 x three-pointers made) / field goal attempts x 100
+TS% = points / (2 x (field goal attempts + 0.44 x free throw attempts)) x 100
+Expected points (used for validation) = 2 x field goals made + three-pointers made + free throws made
+
+**Example Workflow**
+
+Fictional data: one player named "Test Player" with 18 attempts, 9 made, 3 threes, 8 free throw attempts, 4 free throws made, and 25 points.
+
+Expected output: FG% 50.00%, eFG% 58.33%, TS% 58.09%. Best shooter: Test Player.
