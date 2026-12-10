@@ -1,1 +1,45 @@
+Test Cases - Basketball Stat Tracker
 
+
+Fictional Data: one player named "Test Dummy" with 18 shot attempts, 9 made, 3 threes, 8 free throw attempts, 4 free throws made, and 25 points
+
+Test 1: Example Workflow: Test Player:
+Expected: FG% 50.00, eFG% 58.33, TS% 58.09
+Actual: FG% 50.00, eFG% 58.33, TS% 58.09
+PASS!
+
+Test 2: points 24 (correct is 25)
+Expected: Invalid
+Actual: Invalid
+PASS!
+
+Test 3: Field Goal attempts are 0
+Expected: Rejection then ask again
+Actual: Rejection then ask again
+PASS!
+
+Test 4: 10 attempts, 12 made
+Expected: rejected, ask again
+Actual: rejected, ask again
+PASS!
+
+Test 5: Free throws made greater than free throw attempts
+Expected: rejected, ask again
+Actual: rejected, ask again
+PASS!
+
+Test 6: Player count = 0 , then 11
+Expected: Rejected both times, asks again
+Actual: rejected both times, asks again
+PASS!
+
+Test 7: Both 0 made and 0 points
+Expected: Accepted; best shooter is the first player at 0%
+Actual: Accepted, best shooter is the first player at 0%
+PASS!
+
+Test 8: Player A: 10 Attempts, 5 made, no threes, no freethrows, 10 points.
+Player B: 10 attempts 7 made, no threes , no free throws, 14 points.
+Expected: Best Shooter is Player B at 70%; average 60%
+Actual: Best shooter is Player B at 70%, average 60%
+PASS!
